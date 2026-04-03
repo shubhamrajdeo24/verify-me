@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CertiCheck — Certificate Verification System</title>
+
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;800&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+
+  <!-- QR Code Library -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+
+  <!-- Stylesheet -->
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<!-- ═══════════════════════════════════
+     NAVIGATION
+     ═══════════════════════════════════ -->
+<nav>
+  <div class="nav-logo">Verify<span>Me</span></div>
+  <div class="nav-right">
+    <div class="nav-tagline">BSc CS · Sonai College</div>
+    <div class="nav-tabs">
+      <button class="nav-tab active" onclick="showPage('home')">Home</button>
+      <button class="nav-tab" onclick="showPage('verify')">Verify</button>
+      <button class="nav-tab" onclick="showPage('admin')">Admin</button>
+    </div>
+  </div>
+</nav>
+
+
+<!-- ═══════════════════════════════════
+     HOME PAGE
+     ═══════════════════════════════════ -->
+<div id="page-home" class="page active">
+
+  <!-- Hero Section -->
+  <section class="hero">
+    <div class="hero-decoration"></div>
+    <div class="hero-decoration-2"></div>
+    <div class="hero-crest">✦</div>
+
+    <div class="badge">
+      <span class="badge-dot"></span>
+      CERTIFICATE VERIFICATION SYSTEM — v1.0
+    </div>
+
+    <h1>Verify Certificates.<br/><em>Instantly.</em></h1>
+
+    <p>CertiCheck detects fake and duplicate certificates using unique Certificate IDs or QR Code scanning — no paperwork, no delays.</p>
+
+    <div class="hero-actions">
+      <button class="btn btn-primary" onclick="showPage('verify')">🔍 Verify a Certificate</button>
+      <button class="btn btn-secondary" onclick="showPage('admin')">⚙️ Admin Panel</button>
+    </div>
+
+    <div class="stats-row">
+      <div class="stat">
+        <div class="stat-num" id="statTotal">0</div>
+        <div class="stat-label">Certificates Stored</div>
+      </div>
+      <div class="stat-divider"></div>
+      <div class="stat">
+        <div class="stat-num" id="statVerified">0</div>
+        <div class="stat-label">Verifications Done</div>
+      </div>
+      <div class="stat-divider"></div>
+      <div class="stat">
+        <div class="stat-num">100%</div>
+        <div class="stat-label">Digital &amp; Paperless</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- How It Works -->
+  <div class="section">
+    <div class="section-title">How It Works</div>
+    <div class="section-sub">Simple 4-step process for instant certificate verification</div>
+    <div class="steps">
+
+      <div class="step-card">
+        <div class="step-num">01</div>
+        <div class="step-title">Admin Adds Certificate</div>
+        <div class="step-desc">Institute admin uploads certificate details with a unique auto-generated ID and QR code.</div>
+      </div>
+
+      <div class="step-card">
+        <div class="step-num">02</div>
+        <div class="step-title">User Verifies</div>
+        <div class="step-desc">User enters the certificate ID or scans the QR code on the Verify page.</div>
+      </div>
+
+      <div class="step-card">
+        <div class="step-num">03</div>
+        <div class="step-title">Instant Result</div>
+        <div class="step-desc">System instantly shows whether the certificate is Original ✅ or Duplicate/Fake ❌.</div>
+      </div>
+
+      <div class="step-card">
+        <div class="step-num">04</div>
+        <div class="step-title">Full Details Shown</div>
+        <div class="step-desc">Name, course, institute, date, and grade are displayed for all verified certificates.</div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+
+<!-- ═══════════════════════════════════
+     VERIFY PAGE
+     ═══════════════════════════════════ -->
+<div id="page-verify" class="page">
+
+  <div style="padding:3rem 2rem 1rem; max-width:900px; margin:0 auto;">
+    <div class="section-title">Verify Certificate</div>
+    <div class="section-sub">Enter a Certificate ID or simulate a QR code scan below</div>
+  </div>
+
+  <div class="verify-layout">
+
+    <!-- Manual ID Entry -->
+    <div class="card">
+      <div class="card-icon icon-blue">🔑</div>
+      <h3>Enter Certificate ID</h3>
+      <p>Type or paste the unique Certificate ID printed on the document.</p>
+      <div class="input-group">
+        <div class="input-label">CERTIFICATE_ID</div>
+        <input
+          type="text"
+          id="verifyInput"
+          placeholder="e.g. CC-2025-001"
+          onkeydown="if(event.key==='Enter') verifyCert()"
+        />
+      </div>
+      <button class="btn btn-verify" onclick="verifyCert()">🔍 Verify Now</button>
+    </div>
+
+    <!-- QR Scan Simulation -->
+    <div class="card">
+      <div class="card-icon icon-teal">📷</div>
+      <h3>Scan QR Code</h3>
+      <p>Click the area below to simulate scanning a QR code from a printed certificate.</p>
+      <div class="qr-scan-area" onclick="simulateQRScan()">
+        <div class="qr-scan-icon">⬛</div>
+        <div style="font-weight:600;">Click to Simulate QR Scan</div>
+        <div style="font-size:0.72rem;opacity:0.6;">(demo: picks a random stored certificate)</div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- Verification Result -->
+  <div class="result-panel">
+    <div id="resultCard" class="result-card">
+      <div class="result-header">
+        <div id="resultBadge" class="result-badge"></div>
+        <div id="resultTitle" style="font-family:var(--display);font-size:1.15rem;font-weight:700;"></div>
+      </div>
+      <div class="cert-details" id="certDetails"></div>
+    </div>
+  </div>
+
+</div>
+
+
+<!-- ═══════════════════════════════════
+     ADMIN PAGE
+     ═══════════════════════════════════ -->
+<div id="page-admin" class="page">
+
+  <div style="padding:3rem 2rem 1rem; max-width:900px; margin:0 auto;">
+    <div class="section-title">Admin Panel</div>
+    <div class="section-sub">Add new certificates to the database and generate QR codes</div>
+  </div>
+
+  <!-- Info Notice -->
+  <div class="admin-notice">
+    <div class="notice-box">
+      ℹ️ &nbsp;Data is stored in your browser's localStorage. All certificates persist across page refreshes.
+    </div>
+  </div>
+
+  <div class="admin-layout">
+
+    <!-- Add Certificate Form -->
+    <div class="card">
+      <div class="card-icon icon-blue">➕</div>
+      <h3>Add Certificate</h3>
+
+      <div class="form-row">
+        <div class="form-label">STUDENT_NAME *</div>
+        <input type="text" id="aName" placeholder="Full name" />
+      </div>
+      <div class="form-row">
+        <div class="form-label">COURSE *</div>
+        <input type="text" id="aCourse" placeholder="e.g. BSc Computer Science" />
+      </div>
+      <div class="form-row">
+        <div class="form-label">INSTITUTE *</div>
+        <input type="text" id="aInstitute" placeholder="College / Institute name" />
+      </div>
+      <div class="form-row">
+        <div class="form-label">YEAR OF PASSING *</div>
+        <input type="text" id="aYear" placeholder="e.g. 2025" />
+      </div>
+      <div class="form-row">
+        <div class="form-label">GRADE / PERCENTAGE</div>
+        <input type="text" id="aGrade" placeholder="e.g. A+ / 85%" />
+      </div>
+      <div class="form-row">
+        <div class="form-label">CERTIFICATE TYPE</div>
+        <select id="aType">
+          <option>Degree Certificate</option>
+          <option>Marksheet</option>
+          <option>Training Certificate</option>
+          <option>Course Completion</option>
+          <option>Bonafide Certificate</option>
+        </select>
+      </div>
+
+      <button class="btn btn-add" onclick="addCertificate()">✔ Add &amp; Generate QR</button>
+    </div>
+
+    <!-- QR Preview Panel -->
+    <div>
+      <div class="card" style="margin-bottom:1.2rem;">
+        <h3 style="margin-bottom:1rem;">Generated QR Code</h3>
+        <div class="qr-display">
+          <div id="qrcode"></div>
+          <div id="qrPlaceholder" class="qr-placeholder">
+            Fill the form and click Add<br/>to generate a QR code
+          </div>
+          <div id="qrIdDisplay" class="qr-id-display" style="display:none;"></div>
+        </div>
+        <button
+          class="btn btn-secondary"
+          id="btnPrintQR"
+          style="width:100%;justify-content:center;margin-top:1rem;display:none;"
+          onclick="window.print()"
+        >
+          🖨 Print QR Code
+        </button>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- Certificates Table -->
+  <div class="certs-table">
+    <div class="table-header">
+      <div class="section-title" style="margin-bottom:0;font-size:1.4rem;">All Certificates</div>
+      <div class="table-count" id="certCount">0 entries</div>
+    </div>
+    <div class="cert-list" id="certList">
+      <div class="empty-state">
+        <div class="empty-icon">📄</div>
+        <div>No certificates added yet</div>
+        <div style="font-size:0.8rem;margin-top:6px;opacity:0.7;">Use the form above to add the first one</div>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+
+<!-- ═══════════════════════════════════
+     GLOBAL: TOAST + FOOTER
+     ═══════════════════════════════════ -->
+<div class="toast" id="toast"></div>
+
+<div class="student-strip">
+  Built as a student project by
+  <strong>Shubham Rajdev &amp; Omkar Helade</strong>
+  · BSc Computer Science · Arts, Commerce &amp; Science College, Sonai · 2025
+</div>
+
+<!-- App Logic -->
+<script src="app.js"></script>
+
+</body>
+</html>

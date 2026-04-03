@@ -1,0 +1,23 @@
+{
+  "name": "certicheck",
+  "version": "1.0.0",
+  "description": "Certificate Verification System - Backend API | BSc CS Project · Sonai College · 2025",
+  "main": "server.js",
+  "type": "commonjs",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "nodemon server.js"
+  },
+  "dependencies": {
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.5",
+    "express": "^4.19.2",
+    "mongoose": "^8.4.1",
+    "morgan": "^1.10.0"
+  },
+  "devDependencies": {
+    "nodemon": "^3.1.4"
+  },
+  "author": "Shubham Rajdev & Omkar Helade - BSc CS, Sonai College",
+  "license": "ISC"
+}
